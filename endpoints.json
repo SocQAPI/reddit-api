@@ -684,6 +684,51 @@
         ],
         "description": "Provide subreddit URLs in urls, such as https://www.reddit.com/r/AskReddit/. Each subreddit returns one row with its numbered rules, each with a short title and the full rule text."
       }
+    },
+    {
+      "publicId": "reddit/answers",
+      "name": "Reddit Answers API",
+      "description": "Ask Reddit Answers a question and get the answer built from Reddit discussions, with the quoted comments, source posts, recommended subreddits and follow-up questions.",
+      "method": "POST",
+      "path": "/v1/reddit/answers",
+      "payload": "payloads/answers.json",
+      "launchedAt": "2026-11-20",
+      "price": "6 credits ($0.03) per result",
+      "billing": {
+        "baseCredits": 0,
+        "mode": "base_plus_result",
+        "resultUnitSize": 1,
+        "resultUnitCredits": 6,
+        "estimateResultCount": 1,
+        "emptyResultPolicy": "base_only"
+      },
+      "docsUrl": "https://docs.socq.ai/api-manual/reddit/answers",
+      "landingUrl": "https://socq.ai/apis/reddit/answers",
+      "required": [
+        "query"
+      ],
+      "requiredAnyOf": [],
+      "mutuallyExclusive": [],
+      "requestSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "callback_url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "query": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Question to ask Reddit Answers, in any language.",
+            "maxLength": 500
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "description": "Provide a question in query, written as you would ask it on Reddit Answers. Returns one answer summarized from Reddit discussions, with the quoted comments, the posts it draws on, recommended subreddits and follow-up questions."
+      }
     }
   ]
 }

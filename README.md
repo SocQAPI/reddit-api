@@ -6,7 +6,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-2563EB)](LICENSE)
 [![Check examples](https://github.com/SocQAPI/reddit-api/actions/workflows/check.yml/badge.svg)](https://github.com/SocQAPI/reddit-api/actions/workflows/check.yml)
 
-13 endpoints for public Reddit data through one SocQ API key, with runnable cURL, Node.js and Python examples and a valid request body for every endpoint.
+14 endpoints for public Reddit data through one SocQ API key, with runnable cURL, Node.js and Python examples and a valid request body for every endpoint.
 
 [Browse Reddit APIs](https://socq.ai/apis/reddit?utm_source=github&utm_medium=readme&utm_campaign=socq-reddit-api) · [Get an API key](https://socq.ai/dashboard/api-key?utm_source=github&utm_medium=readme&utm_campaign=socq-reddit-api) · [Documentation](https://docs.socq.ai/api-manual/reddit/overview) · [All SocQ examples](https://github.com/SocQAPI/socq-examples)
 
@@ -29,6 +29,7 @@ Prices are in SocQ credits; 1 credit = $0.005.
 | [Reddit Popular Feed API](#reddit-popular-feed-api) | `reddit/popular-feed` | Collect the posts trending on r/popular, sorted by hot, new, top or rising, with score, comments and media. | 0.5 credits ($0.0025) per result | 2026-11-17 |
 | [Reddit Trending Searches API](#reddit-trending-searches-api) | `reddit/trending-searches` | Get the searches trending on Reddit today, ranked in the order Reddit shows them. | 0.5 credits ($0.0025) per call | 2026-11-17 |
 | [Reddit Subreddit Rules API](#reddit-subreddit-rules-api) | `reddit/subreddit-rules` | Get the numbered posting rules of subreddits, each with its short title and full rule text. | 0.5 credits ($0.0025) per result | 2026-11-17 |
+| [Reddit Answers API](#reddit-answers-api) | `reddit/answers` | Ask Reddit Answers a question and get the answer built from Reddit discussions, with the quoted comments, source posts, recommended subreddits and follow-up questions. | 6 credits ($0.03) per result | 2026-11-20 |
 
 ## Quick start
 
@@ -500,6 +501,36 @@ curl -X POST "https://api.socq.ai/v1/reddit/subreddit-rules" \
 ```
 
 Full docs: [https://docs.socq.ai/api-manual/reddit/subreddit-rules](https://docs.socq.ai/api-manual/reddit/subreddit-rules) · Landing page: [socq.ai/apis/reddit/subreddit-rules](https://socq.ai/apis/reddit/subreddit-rules?utm_source=github&utm_medium=readme&utm_campaign=socq-reddit-api)
+
+### Reddit Answers API
+
+Ask Reddit Answers a question and get the answer built from Reddit discussions, with the quoted comments, source posts, recommended subreddits and follow-up questions.
+
+- **Request:** `POST https://api.socq.ai/v1/reddit/answers`
+- **publicId:** `reddit/answers`
+- **Price:** 6 credits ($0.03) per result
+- **Launched:** 2026-11-20
+- **Example body:** [`payloads/answers.json`](payloads/answers.json)
+
+Ask Reddit Answers, Reddit's AI search, a question and get back the answer it builds from Reddit discussions. Each task returns one answer: a one-line summary, the full Markdown response, the comments it quotes with links, the posts it draws on with their titles, scores and comment counts, the subreddits Reddit recommends for the topic and the follow-up questions it suggests. Use it to learn what Reddit users recommend, see which threads and communities shape the answer for a product or brand, or feed grounded Reddit opinions into research and AI workflows.
+
+Provide a question in query, written as you would ask it on Reddit Answers. Returns one answer summarized from Reddit discussions, with the quoted comments, the posts it draws on, recommended subreddits and follow-up questions.
+
+| Field | Type | Required | Description |
+| --- | --- | --- | --- |
+| `callback_url` | string (uri) | No | - |
+| `query` | string | Yes | Question to ask Reddit Answers, in any language. (length 1 to 500) |
+
+```bash
+curl -X POST "https://api.socq.ai/v1/reddit/answers" \
+  -H "Authorization: Bearer $SOCQ_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "query": "what do people say about standing desks for back pain"
+}'
+```
+
+Full docs: [https://docs.socq.ai/api-manual/reddit/answers](https://docs.socq.ai/api-manual/reddit/answers) · Landing page: [socq.ai/apis/reddit/answers](https://socq.ai/apis/reddit/answers?utm_source=github&utm_medium=readme&utm_campaign=socq-reddit-api)
 
 ## Repository contents
 

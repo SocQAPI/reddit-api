@@ -3,7 +3,7 @@
   "templateVersion": "2.0.0",
   "kind": "platform",
   "platform": "reddit",
-  "endpointCount": 13,
+  "endpointCount": 14,
   "endpoints": [
     "reddit/posts",
     "reddit/comments",
@@ -17,7 +17,8 @@
     "reddit/user-active-subreddits",
     "reddit/popular-feed",
     "reddit/trending-searches",
-    "reddit/subreddit-rules"
+    "reddit/subreddit-rules",
+    "reddit/answers"
   ],
   "landingPage": "https://socq.ai/apis/reddit",
   "docsPage": "https://docs.socq.ai/api-manual/reddit/overview",
