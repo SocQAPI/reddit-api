@@ -10,6 +10,8 @@
 
 [Browse Reddit APIs](https://socq.ai/apis/reddit?utm_source=github&utm_medium=readme&utm_campaign=socq-reddit-api) · [Get an API key](https://socq.ai/dashboard/api-key?utm_source=github&utm_medium=readme&utm_campaign=socq-reddit-api) · [Documentation](https://docs.socq.ai/api-manual/reddit/overview) · [All SocQ examples](https://github.com/SocQAPI/socq-examples)
 
+> **Need a ready-made app?** [Open Social Listening](https://github.com/SocQAPI/open-social-listening) is a free, open-source social listening tool you host yourself, built on SocQ search endpoints. It tracks brand, competitor and topic mentions on Reddit, X, YouTube, TikTok, news and the web.
+
 ## Endpoints
 
 Prices are in SocQ credits; 1 credit = $0.005.
@@ -19,7 +21,7 @@ Prices are in SocQ credits; 1 credit = $0.005.
 | [Reddit Posts API](#reddit-posts-api) | `reddit/posts` | Collect public Reddit posts from supported post URLs, returning normalized text, author and community context, media, timestamps, and visible engagement metrics. | 0.5 credits ($0.0025) per result | 2026-07-18 |
 | [Reddit Comments API](#reddit-comments-api) | `reddit/comments` | Collect public Reddit comments from post URLs, returning text, author and thread context, timestamps, and visible engagement in normalized records. | 0.3 credits ($0.0015) per result | 2026-07-18 |
 | [Reddit Subreddit Posts API](#reddit-subreddit-posts-api) | `reddit/subreddit-posts` | Discover public Reddit posts from subreddit URLs with supported sorting, a per-subreddit result limit, and normalized content, community context, timestamps, and visible engagement. | 0.5 credits ($0.0025) per result | 2026-07-18 |
-| [Reddit Search API](#reddit-search-api) | `reddit/search` | Search public Reddit posts by query and publication window, returning normalized titles, text, authors, community context, timestamps, media, and visible engagement. | 0.6 credits ($0.003) per result | 2026-07-18 |
+| [Reddit Search API](#reddit-search-api) | `reddit/search` | Search public Reddit posts by query and publication window, returning normalized titles, text, authors, community context, timestamps, media, and visible engagement. | 0.2 credits ($0.001) per result | 2026-07-18 |
 | [Reddit Subreddit Details API](#reddit-subreddit-details-api) | `reddit/subreddit-details` | Retrieve metadata for public subreddits by community URL, returning subscriber counts, weekly active users, rules, and community assets. | 0.5 credits ($0.0025) per result | 2026-09-11 |
 | [Reddit Subreddit Search API](#reddit-subreddit-search-api) | `reddit/subreddit-search` | Search public discussions and posts within one specific subreddit by query, timeframe, and sort order. | 0.6 credits ($0.003) per result | 2026-09-11 |
 | [Reddit User Profile API](#reddit-user-profile-api) | `reddit/user-profile` | Look up Reddit accounts by username and get karma, post and comment counts, account age and profile details. | 0.5 credits ($0.0025) per result | 2026-11-17 |
